@@ -1,6 +1,6 @@
 # hydenix-settings-gtk
 
-An optional [hydenix](https://github.com/ClementBobin/hydenix) extension for
+An optional [hydenix](https://github.com/Hydenix/shell) extension for
 [HyDE-Project/settings-gtk](https://github.com/HyDE-Project/settings-gtk): HyDE settings app (GTK).
 
 The upstream source is not copied here. It is downloaded at the revision pinned in
@@ -14,7 +14,7 @@ Nothing is enabled by default. Add the module to your Home Manager config and sw
 
 ```nix
 # flake.nix (tack: add `hydenix-settings-gtk` to your .tack/pins.toml)
-inputs.hydenix-settings-gtk.url = "github:ClementBobin/hydenix-settings-gtk";
+inputs.hydenix-settings-gtk.url = "github:Hydenix/settings-gtk";
 
 # home-manager
 imports = [ inputs.hydenix-settings-gtk.homeModules.default ];
