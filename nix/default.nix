@@ -2,10 +2,7 @@
 {
   flake = {
     # `homeModules.default` brings in the module; it is still off until enabled.
-    homeModules = {
-      default = self.modules.homeManager.settings-gtk;
-      settings-gtk = self.modules.homeManager.settings-gtk;
-    };
+    homeModules.default = self.modules.homeManager.settings-gtk;
 
     # Use it as `package = pkgs.settings-gtk` once the overlay is applied.
     overlays.default = final: _prev: {
