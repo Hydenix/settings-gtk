@@ -18,7 +18,7 @@ let
         nwg-look
         font-manager
         kdePackages.kde-cli-tools # provides kcmshell6
-        plasma5Packages.plasma-firewall
+        kdePackages.plasma-firewall
         kdePackages.sddm-kcm
         kdePackages.kmag
         squeekboard
