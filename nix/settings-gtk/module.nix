@@ -53,6 +53,5 @@ in
 {
   flake = {
     modules.homeManager.settings-gtk = module;
-    homeModules.default = module;
   };
 }
