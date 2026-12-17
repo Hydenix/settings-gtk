@@ -6,17 +6,16 @@
 recomposable = true
 
 [inputs.nixpkgs]
-url = "github:NixOS/nixpkgs/3ed67ec0a4d3c7ab4ae1f04f8ee8df07bfa506a2"
+url = "github:NixOS/nixpkgs/nixos-26.11"
 
 [inputs.flake-parts]
-url = "github:hercules-ci/flake-parts/63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc"
-follows = { nixpkgs-lib = "nixpkgs" }
+url = "github:hercules-ci/flake-parts"
 
 [inputs.import-tree]
-url = "github:denful/import-tree/eb1b52eaecc57f7c136d07ae8a93e724dfecac46"
+url = "github:denful/import-tree"
 
 # The upstream source: downloaded, never copied into this repo.
 # `tack update src` moves it to upstream's newest commit.
 [inputs.src]
-url = "github:HyDE-Project/settings-gtk"
+url = "github:HyDE-Project/settings-gtk/3c909b162a4315e9fe500995fdf605bd8156f2f9"
 flake = false
