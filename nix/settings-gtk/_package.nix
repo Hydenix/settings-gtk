@@ -42,6 +42,10 @@ stdenvNoCC.mkDerivation {
     mkdir -p $out/share
     mv $out/share-applications $out/share/applications
 
+    # upstream Exec needs hyde-shell on PATH, which launchers don't have
+    sed -i -E "s|^Exec=.*|Exec=$out/bin/hyde-settings|" \
+      $out/share/applications/hyde-settings.desktop
+
     # nixpkgs' kcm_sddm.desktop runs `systemsettings`, which is not installed,
     # so the app rejects it. Use kcmshell6 instead.
     cat > $out/share/applications/hyde-sddm.desktop <<'EOF'
