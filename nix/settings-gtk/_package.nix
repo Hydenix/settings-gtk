@@ -7,6 +7,7 @@
   gobject-introspection,
   wrapGAppsHook3,
   makeWrapper,
+  kdePackages,
 }:
 let
   python = python3.withPackages (ps: [ ps.pygobject3 ]);
@@ -32,17 +33,37 @@ stdenvNoCC.mkDerivation {
     runHook preInstall
     install -Dm755 settings.py $out/lib/hyde/settings.py
     sed -i '1s|.*|#!${python}/bin/python3|' $out/lib/hyde/settings.py
+
     # hyde-shell runs settings.sh; the upstream one execs /usr/bin/python3.
     printf '#!/usr/bin/env sh\n# @name: settings\n# @short: Open HyDE Settings\nexec %s/bin/hyde-settings "$@"\n' "$out" > settings.sh
     install -Dm755 settings.sh $out/lib/hyde/settings.sh
+
     cp -r applications $out/share-applications
     mkdir -p $out/share
     mv $out/share-applications $out/share/applications
+
+    # nixpkgs' kcm_sddm.desktop runs `systemsettings`, which is not installed,
+    # so the app rejects it. Use kcmshell6 instead.
+    cat > $out/share/applications/hyde-sddm.desktop <<'EOF'
+    [Desktop Entry]
+    Type=Application
+    Name=Login screen
+    Exec=kcmshell6 kcm_sddm
+    Icon=preferences-system-login
+    NoDisplay=true
+    EOF
+
+    substituteInPlace $out/lib/hyde/settings.py \
+      --replace-fail '("kcm_sddm.desktop",)' '("hyde-sddm.desktop", "kcm_sddm.desktop")'
     runHook postInstall
   '';
 
   postFixup = ''
-    makeWrapper $out/lib/hyde/settings.py $out/bin/hyde-settings "''${gappsWrapperArgs[@]}"
+    makeWrapper $out/lib/hyde/settings.py $out/bin/hyde-settings \
+      "''${gappsWrapperArgs[@]}" \
+      --prefix PATH : ${lib.makeBinPath [ kdePackages.kcmutils ]} \
+      --run 'export PATH="$HOME/.local/bin:$PATH"' \
+      --run 'export HYDE_SCRIPTS_PATH="$HOME/.local/lib/hyde''${HYDE_SCRIPTS_PATH:+:$HYDE_SCRIPTS_PATH}"'
   '';
 
   meta = {

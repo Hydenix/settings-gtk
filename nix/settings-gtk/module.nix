@@ -17,6 +17,8 @@ let
         networkmanagerapplet # provides nm-connection-editor
         nwg-look
         font-manager
+        kdePackages.systemsettings
+        kdePackages.kcmutils
         kdePackages.kde-cli-tools # provides kcmshell6
         kdePackages.plasma-firewall
         kdePackages.sddm-kcm
